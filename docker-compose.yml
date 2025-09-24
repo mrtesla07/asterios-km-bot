@@ -7,6 +7,7 @@ services:
     environment:
       - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
       - TZ=Europe/Moscow
-    # If you want to pass chats/other config via env, add them here as well
+    # Раскомментируйте, чтобы использовать локальные файлы конфигурации/состояния
     # volumes:
-    #   - ./data:/data
+    #   - ./config.toml:/app/config.toml:ro
+    #   - ./data:/app/data

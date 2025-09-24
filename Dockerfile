@@ -1,4 +1,4 @@
-# Minimal Dockerfile for the Telegram bot
+﻿# Minimal Dockerfile for the Telegram bot
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -11,12 +11,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends tzdata \
 
 WORKDIR /app
 
-COPY requirements.txt .
+COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app.py .
+COPY . ./
 
-# Non-root runtime (optional)
 RUN useradd -m botuser
 USER botuser
 
