@@ -1,0 +1,12 @@
+services:
+  bot:
+    build: .
+    image: asterios-bot:latest
+    container_name: asterios-bot
+    restart: unless-stopped
+    environment:
+      - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
+      - TZ=Europe/Moscow
+    # If you want to pass chats/other config via env, add them here as well
+    # volumes:
+    #   - ./data:/data
